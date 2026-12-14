@@ -1,0 +1,72 @@
+name: preview
+
+# A Workers Preview at pr-<N>.spar-preview.yuzuru.me, only for pull requests
+# carrying the `preview` label. Adding a label needs triage access, so the label
+# is the approval. Removing it or closing the pull request deletes the Preview.
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  MISE_LOCKED: "1"
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+
+jobs:
+  deploy:
+    # Fork pull requests get no secrets.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.action != 'closed'
+      && github.event.action != 'unlabeled'
+      && contains(github.event.pull_request.labels.*.name, 'preview')
+      && (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    # Job-level, so runs whose jobs are all skipped (other labels) cancel nothing.
+    concurrency:
+      group: preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: preview
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: pnpm install --frozen-lockfile
+      # cf builds the Preview itself, evaluating cloudflare.config.ts with ctx.isPreview.
+      - name: Create or update the Preview
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          output="$(pnpm exec cf previews deploy --preview-name "$PREVIEW_NAME")"
+          url="$(jq -er '.preview_urls[0]' <<<"$output")"
+          gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "Preview: $url"
+
+  delete:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository
+      && ((github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview'))
+        || (github.event.action == 'unlabeled' && github.event.label.name == 'preview'))
+    concurrency:
+      group: preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: pnpm install --frozen-lockfile
+      - name: Delete the Preview
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec cf previews delete "$PREVIEW_NAME" --worker spar --force

@@ -1,0 +1,31 @@
+name: setup
+description: Install the mise toolchain and restore the pnpm, uv and OpenTofu provider caches.
+
+# mise-action caches the tools themselves; the package caches below are keyed
+# on their lockfiles, so a dependency change starts a fresh cache.
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+    - name: Locate cache directories
+      id: dirs
+      shell: bash
+      run: |
+        echo "pnpm=$(pnpm store path --silent)" >>"$GITHUB_OUTPUT"
+        echo "uv=$(uv cache dir)" >>"$GITHUB_OUTPUT"
+        mkdir -p "$RUNNER_TEMP/tofu-plugins"
+        echo "TF_PLUGIN_CACHE_DIR=$RUNNER_TEMP/tofu-plugins" >>"$GITHUB_ENV"
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.dirs.outputs.pnpm }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-${{ runner.os }}-
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.dirs.outputs.uv }}
+        key: uv-${{ runner.os }}-${{ hashFiles('**/uv.lock') }}
+        restore-keys: uv-${{ runner.os }}-
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/tofu-plugins
+        key: tofu-${{ runner.os }}-${{ hashFiles('infra/.terraform.lock.hcl') }}

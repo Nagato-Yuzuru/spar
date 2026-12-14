@@ -1,0 +1,32 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:best-practices"],
+  // Matches the 7-day cooldown in pnpm-workspace.yaml and mise.toml, so
+  // Renovate never proposes a version the package managers would refuse.
+  minimumReleaseAge: "7 days",
+  // Manifests record the version CI tested, not only the lockfiles.
+  rangeStrategy: "bump",
+  internalChecksFilter: "strict",
+  prCreation: "not-pending",
+  packageRules: [
+    {
+      // Routine updates ride one PR that merges itself once CI is green.
+      groupName: "non-major",
+      groupSlug: "non-major",
+      matchUpdateTypes: ["minor", "patch", "digest", "pin", "pinDigest"],
+      automerge: true,
+    },
+    {
+      // A 0.x minor may break; it gets its own PR and a human review.
+      matchCurrentVersion: "/^v?0\\./",
+      matchUpdateTypes: ["minor"],
+      groupName: null,
+      automerge: false,
+    },
+    {
+      matchDatasources: ["terraform-provider", "terraform-module"],
+      registryUrls: ["https://registry.opentofu.org"],
+    },
+  ],
+  lockFileMaintenance: { automerge: true },
+}

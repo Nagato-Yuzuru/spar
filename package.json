@@ -1,0 +1,8 @@
+{
+  "name": "spar-root",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  }
+}

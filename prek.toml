@@ -1,0 +1,29 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+# Local pre-commit feedback only: fast, per-area, auto-fixing where possible.
+# CI gates on `mise run check` instead.
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "check-added-large-files" },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "gitleaks", name = "repo: gitleaks (staged)", entry = "gitleaks git --pre-commit --staged --redact --no-banner", language = "system", pass_filenames = false, always_run = true },
+  { id = "vp-fmt", name = "repo: vp fmt", entry = "pnpm exec vp fmt --no-error-on-unmatched-pattern", language = "system", files = '\.(jsx?|tsx?|mjs|cjs|mts|cts|jsonc?|ya?ml|toml|md|html|css)$' },
+  { id = "vp-check", name = "web: lint, types", entry = "pnpm --dir web exec vp check --fix --no-fmt", language = "system", files = '^web/', pass_filenames = false },
+  { id = "cf-types", name = "web: regenerate Env types", entry = "pnpm --dir web exec cf workers types", language = "system", files = '^web/cloudflare\.config\.ts$', pass_filenames = false },
+  { id = "ruff-format", name = "anki-writer: ruff format", entry = "uv run --directory anki-writer ruff format", language = "system", files = '^anki-writer/', pass_filenames = false },
+  { id = "ruff-check", name = "anki-writer: ruff check", entry = "uv run --directory anki-writer ruff check --fix", language = "system", files = '^anki-writer/', pass_filenames = false },
+  { id = "ty", name = "anki-writer: ty", entry = "uv run --directory anki-writer ty check", language = "system", files = '^anki-writer/', pass_filenames = false },
+  { id = "tofu-fmt", name = "infra: tofu fmt", entry = "tofu -chdir=infra fmt -recursive", language = "system", files = '^infra/', pass_filenames = false },
+  { id = "tofu-validate", name = "infra: tofu validate", entry = "tofu -chdir=infra validate", language = "system", files = '^infra/', pass_filenames = false },
+  { id = "actionlint", name = "workflows: actionlint", entry = "mise x -- jactionlint", language = "system", files = '^\.github/workflows/', pass_filenames = false },
+]

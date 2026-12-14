@@ -1,0 +1,88 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+min_version = "2026.12.4"
+
+[tools]
+"github:open-telemetry/weaver" = "0.28.0"
+gitleaks = "8.30.1"
+jactionlint = "2.6.0"
+node = "26.13.1"
+opentofu = "1.13.10"
+pnpm = "12.24.0"
+prek = "0.5.11"
+uv = "0.13.7"
+vacuum = "0.43.0"
+
+# Locked installs are enforced in CI (MISE_LOCKED=1): `locked` here would also
+# apply to tools from the user-global config, which has no lockfile.
+[settings]
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "macos-x64"]
+minimum_release_age = "7d"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin", "{{config_root}}/web/node_modules/.bin"]
+
+[hooks.postinstall]
+run = "prek install"
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+
+[skills.agents-sdk]
+source = "github:cloudflare/skills"
+
+[skills.basin]
+source = "github:cloudflare/skills"
+
+[skills.cf-cli]
+source = "github:cloudflare/skills"
+
+[skills.cloudflare]
+source = "github:cloudflare/skills"
+
+[skills.cloudflare-app-bootstrap]
+source = "github:cloudflare/skills"
+
+[skills.cloudflare-one]
+source = "github:cloudflare/skills"
+
+[skills.durable-objects]
+source = "github:cloudflare/skills"
+
+[skills.k2]
+source = "github:cloudflare/skills"
+
+[skills.workers-best-practices]
+source = "github:cloudflare/skills"
+
+[skills.workers-development]
+source = "github:cloudflare/skills"
+
+# Entry points for multi-step workflows only; single commands are run directly.
+
+[tasks.setup]
+description = "Bootstrap a fresh clone: dependencies, generated types, tofu providers, git hooks"
+run = [
+  "pnpm install --frozen-lockfile",
+  "uv sync --directory anki-writer --locked",
+  "tofu -chdir=infra init -backend=false -input=false",
+  "prek install",
+]
+
+[tasks.check]
+description = "All static checks, non-mutating (what CI gates on)"
+run = [
+  "pnpm exec vp fmt --check",
+  "pnpm --dir web exec vp check --no-fmt",
+  "uv run --directory anki-writer ruff format --check",
+  "uv run --directory anki-writer ruff check",
+  "uv run --directory anki-writer ty check",
+  "tofu -chdir=infra fmt -check -recursive",
+  "tofu -chdir=infra init -backend=false -input=false",
+  "tofu -chdir=infra validate",
+  "jactionlint",
+  "gitleaks git --redact --no-banner",
+]
+
+[tasks.test]
+description = "All test suites"
+run = "pnpm --dir web exec vp test run"
