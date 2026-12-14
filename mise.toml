@@ -8,7 +8,7 @@ jactionlint = "2.6.0"
 node = "26.13.1"
 opentofu = "1.13.10"
 pnpm = "12.24.0"
-prek = "0.5.11"
+prek = "0.6.1"
 uv = "0.13.7"
 vacuum = "0.43.0"
 
