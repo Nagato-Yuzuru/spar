@@ -10,6 +10,12 @@ dependencies = []
 requires = ["hatchling>=1.33"]
 build-backend = "hatchling.build"
 
+# Release cooldown, matching pnpm-workspace.yaml and mise.toml. Set here, not in
+# the user-level uv config, so CI resolves and locks the same way.
+[tool.uv]
+exclude-newer = "7 days"
+exclude-newer-package = { certifi = false }
+
 [dependency-groups]
 dev = ["ruff>=0.17.6", "ty>=1.0.0"]
 

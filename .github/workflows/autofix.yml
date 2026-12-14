@@ -1,13 +1,16 @@
 # autofix.ci identifies this workflow by its name: keep it exactly "autofix.ci".
 name: autofix.ci
 
+# Pull requests only: main changes only through them, already fixed.
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: autofix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   autofix:
@@ -19,7 +22,7 @@ jobs:
       # installs; `mise lock` below brings mise.lock back in step.
       - uses: ./.github/actions/setup
       - run: mise lock
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: uv lock --directory anki-writer
       - run: pnpm exec vp fmt
       - run: uv run --directory anki-writer ruff format
