@@ -63,32 +63,32 @@ commit = "ff191de7d903788eceaf516a514ae7d3b56b924a"
 checksum = "blake3:b7fc301abb8523c0d01331f77d71d3a21958749620257bcb98801b1dfd6883d1"
 
 [[tools."github:open-telemetry/weaver"]]
-version = "0.28.0"
+version = "0.30.0"
 backend = "github:open-telemetry/weaver"
-specifiers = ["0.28.0"]
+specifiers = ["v0.30.0"]
 
 [tools."github:open-telemetry/weaver"."platforms.linux-arm64"]
-checksum = "sha256:dab3251667c64e7bf5e20f294667a5ac9c041ee21212f8390e6affe70c487ddc"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116757"
+checksum = "sha256:b5605ed8c6b63f4c8511e9b203f29fd4f04ba9bbf6420b45da4081a563685add"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.30.0/weaver-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/903266560"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.linux-x64"]
-checksum = "sha256:9878e2d56ad82ae441b0b527377a4f6001ae19f4af362fb0a4d951884f59ab61"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116864"
+checksum = "sha256:2df1261d2418029ca881d90eb1409a1d187d0f807b0b5f2ca8569c7ff5eb7791"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.30.0/weaver-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/903266716"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.macos-arm64"]
-checksum = "sha256:b334b37372325f77374b461fd6a11d38bc050122832eb83a9732fcd6831a5ab1"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116718"
+checksum = "sha256:2b9bd11dcaba8c77ad5d1d03cfdc6ff65ca0c86f2cc8d6ae113d457dae9df8a8"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.30.0/weaver-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/903266499"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.macos-x64"]
-checksum = "sha256:40dd65d72b43bc97041b849203e450b322cd786629af8f926cfd2d05798d9ca4"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116802"
+checksum = "sha256:0529213781766a6dfe14e904e1a260a555b7bf3010ac7636ea05c3503e3d2c7a"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.30.0/weaver-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/903266651"
 provenance = "github-attestations"
 
 [[tools.gitleaks]]
