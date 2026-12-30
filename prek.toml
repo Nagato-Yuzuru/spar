@@ -25,5 +25,5 @@ hooks = [
   { id = "ty", name = "anki-writer: ty", entry = "uv run --directory anki-writer ty check", language = "system", files = '^anki-writer/', pass_filenames = false },
   { id = "tofu-fmt", name = "infra: tofu fmt", entry = "tofu -chdir=infra fmt -recursive", language = "system", files = '^infra/', pass_filenames = false },
   { id = "tofu-validate", name = "infra: tofu validate", entry = "tofu -chdir=infra validate", language = "system", files = '^infra/', pass_filenames = false },
-  { id = "actionlint", name = "workflows: actionlint", entry = "mise x -- jactionlint", language = "system", files = '^\.github/workflows/', pass_filenames = false },
+  { id = "actionlint", name = "workflows: actionlint", entry = "mise x -- arbitre", language = "system", files = '^\.github/workflows/', pass_filenames = false },
 ]
