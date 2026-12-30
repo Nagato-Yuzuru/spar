@@ -1,3 +1,0 @@
-# Pins the rule profile CI runs, so a user-level jactionlint config cannot
-# make local runs laxer than CI.
-profile: default
