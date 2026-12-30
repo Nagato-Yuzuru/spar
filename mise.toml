@@ -10,7 +10,7 @@ opentofu = "1.13.10"
 pnpm = "12.24.0"
 prek = "0.5.11"
 uv = "0.13.7"
-vacuum = "0.43.0"
+vacuum = "0.44.0"
 
 # Locked installs are enforced in CI (MISE_LOCKED=1): `locked` here would also
 # apply to tools from the user-global config, which has no lockfile.
