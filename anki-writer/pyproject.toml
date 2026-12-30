@@ -3,7 +3,7 @@ name = "anki-writer"
 version = "0.1.0"
 description = "Projects spar card specs into an Anki collection and syncs it to AnkiWeb."
 authors = [{ name = "Nagato Yuzuru", email = "nagato@yuzuru.me" }]
-requires-python = ">=3.15"
+requires-python = ">=3.15.3"
 dependencies = []
 
 [build-system]
@@ -17,7 +17,7 @@ exclude-newer = "7 days"
 exclude-newer-package = { certifi = false }
 
 [dependency-groups]
-dev = ["ruff>=0.17.6", "ty>=1.0.0"]
+dev = ["ruff>=0.17.8", "ty>=1.5.0"]
 
 [tool.ruff.lint]
 preview = true
